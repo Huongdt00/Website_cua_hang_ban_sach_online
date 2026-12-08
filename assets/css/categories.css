@@ -1,0 +1,119 @@
+
+.categories-page {
+    min-height: 100vh;
+    padding: 100px 4.5% 80px;
+    background: #f8f4ec;
+    color: #38291e;
+}
+
+.categories-hero {
+    max-width: 1500px;
+    margin: auto;
+}
+
+.categories-heading {
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    color: #a96e32;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.categories-heading h1 {
+    margin: 22px 0 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 58px);
+}
+
+.categories-heading p {
+    color: #947e69;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.category-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.category-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 94px;
+    padding: 18px 23px;
+    border: 1px solid #eadfce;
+    border-radius: 17px;
+    background: #fff;
+    color: #493526;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    border-color: #c58b4b;
+    background: #fff8ed;
+    box-shadow: 0 12px 25px rgba(95, 65, 35, 0.08);
+}
+
+.category-card.active {
+    background: #fbf2e5;
+    border-color: #c58b4b;
+}
+
+.category-icon {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #f4e9d8;
+    color: #ae783d;
+    font-size: 25px;
+}
+
+.category-name {
+    flex: 1;
+    font-weight: 600;
+}
+
+.category-arrow {
+    color: #ae783d;
+    font-size: 21px;
+    transition: transform 0.3s ease;
+}
+
+.category-card:hover .category-arrow {
+    transform: translate(4px, -4px);
+}
+
+.category-empty {
+    color: #947e69;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 1000px) {
+    .category-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .categories-page {
+        padding: 55px 18px;
+    }
+
+    .category-list {
+        grid-template-columns: 1fr;
+    }
+
+    .categories-heading h1 {
+        font-size: 34px;
+    }
+}

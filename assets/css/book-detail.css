@@ -1,0 +1,402 @@
+
+.book-detail-page {
+    min-height: 80vh;
+    padding: 45px 0 90px;
+    background: var(--cream, #f8f5ef);
+}
+
+.detail-container {
+    width: min(1250px, calc(100% - 60px));
+    margin: 0 auto;
+}
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+    color: #9a8876;
+    font-size: 12px;
+}
+
+.breadcrumb a:hover {
+    color: #a9783e;
+}
+
+.breadcrumb span:last-child {
+    color: #4d3928;
+}
+
+.detail-alert {
+    margin-bottom: 22px;
+    padding: 14px 18px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.detail-alert.success {
+    color: #416b42;
+    background: #eaf3e7;
+}
+
+.detail-alert.error {
+    color: #a4483c;
+    background: #f9e9e5;
+}
+
+.detail-alert a {
+    margin-left: 10px;
+    font-weight: 700;
+}
+
+.product-detail {
+    display: grid;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: 75px;
+}
+
+.product-image-area {
+    text-align: center;
+}
+
+.product-image {
+    min-height: 510px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+    overflow: hidden;
+    border: 1px solid #e9dfd1;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #f1e8dc, #e8dac7);
+    box-shadow: 0 18px 45px rgba(57, 39, 22, .08);
+}
+
+.product-image img {
+    width: 100%;
+    max-height: 440px;
+    object-fit: contain;
+    filter: drop-shadow(12px 15px 15px rgba(44, 31, 20, .18));
+}
+
+.detail-placeholder {
+    width: 75%;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    color: #fff7eb;
+    background: linear-gradient(145deg, #9b774d, #493321);
+    box-shadow: 12px 16px 28px rgba(55, 35, 19, .2);
+}
+
+.detail-placeholder span {
+    color: #e9c991;
+    font-size: 48px;
+}
+
+.detail-placeholder strong {
+    font-family: var(--serif);
+    font-size: 27px;
+}
+
+.detail-placeholder small {
+    color: #e8c995;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.image-note {
+    margin-top: 18px;
+    color: #a18a70;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.detail-kicker {
+    display: block;
+    margin-bottom: 16px;
+    color: #a9783e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.product-category {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    color: #94652f;
+    background: #f0e5d5;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.product-information h1 {
+    margin: 18px 0 12px;
+    color: #38281c;
+    font-family: var(--serif);
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.2;
+}
+
+.product-author {
+    color: #88745f;
+    font-size: 14px;
+}
+
+.product-author strong {
+    color: #59432e;
+}
+
+.product-price {
+    margin-top: 25px;
+    color: #a36d32;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.product-divider {
+    height: 1px;
+    margin: 25px 0;
+    background: #e5d9c9;
+}
+
+.product-meta {
+    display: grid;
+    gap: 17px;
+}
+
+.product-meta div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee5da;
+}
+
+.product-meta span {
+    color: #96816b;
+    font-size: 12px;
+}
+
+.product-meta strong {
+    color: #4d3928;
+    font-size: 12px;
+    text-align: right;
+}
+
+.product-meta .in-stock {
+    color: #66805c;
+}
+
+.product-meta .out-stock {
+    color: #b45f50;
+}
+
+.add-cart-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.add-cart-form label {
+    width: 100%;
+    color: #604b39;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.add-cart-form input {
+    width: 85px;
+    height: 49px;
+    padding: 0 12px;
+    border: 1px solid #e3d3bd;
+    border-radius: 9px;
+    color: #493524;
+    background: white;
+}
+
+.add-cart-button {
+    min-height: 49px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 9px;
+    color: white;
+    background: linear-gradient(135deg, #c99b5e, #9d6b34);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.add-cart-button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(151, 102, 47, .2);
+}
+
+.add-cart-button:disabled,
+.add-cart-button.disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.product-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 30px;
+    padding: 17px;
+    border: 1px solid #eadbc5;
+    border-radius: 10px;
+    background: #fffaf1;
+}
+
+.product-note span {
+    color: #b78345;
+    font-size: 20px;
+}
+
+.product-note p {
+    color: #88745f;
+    font-size: 12px;
+}
+
+.book-description {
+    margin-top: 75px;
+    padding: 35px;
+    border: 1px solid #e9dfd1;
+    border-radius: 15px;
+    background: #fffefa;
+}
+
+.book-description h2 {
+    margin-bottom: 18px;
+    color: #38281c;
+    font-family: var(--serif);
+    font-size: 32px;
+}
+
+.book-description p {
+    color: #75624f;
+    font-size: 14px;
+    line-height: 2;
+    white-space: normal;
+}
+
+@media (max-width: 800px) {
+    .detail-container {
+        width: calc(100% - 32px);
+    }
+
+    .product-detail {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .product-image {
+        min-height: 380px;
+    }
+
+    .product-image img {
+        max-height: 330px;
+    }
+
+    .detail-placeholder {
+        max-width: 260px;
+    }
+
+    .book-description {
+        margin-top: 45px;
+        padding: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-image {
+        min-height: 300px;
+        padding: 22px;
+    }
+
+    .product-information h1 {
+        font-size: 35px;
+    }
+
+    .product-price {
+        font-size: 26px;
+    }
+
+    .add-cart-form {
+        align-items: stretch;
+    }
+
+    .add-cart-form input {
+        width: 75px;
+    }
+
+    .add-cart-button {
+        flex: 1;
+        padding: 0 12px;
+    }
+}
+/* =================================
+   GIỚI THIỆU SÁCH
+================================= */
+
+.book-description {
+    margin: 75px 0 90px;
+    padding: 48px 55px;
+    border: 1px solid #eadfce;
+    border-radius: 18px;
+    background: #fffefa;
+    box-shadow: 0 15px 40px rgba(57, 39, 22, 0.05);
+}
+
+.book-description .detail-kicker {
+    display: block;
+    margin-bottom: 13px;
+    color: #a9783e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.book-description h2 {
+    margin-bottom: 25px;
+    color: #38281c;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+}
+
+.book-description p {
+    max-width: 1000px;
+    color: #705d4a;
+    font-size: 15px;
+    line-height: 2.1;
+    text-align: justify;
+    white-space: normal;
+}
+
+@media (max-width: 760px) {
+    .book-description {
+        margin: 45px 0 60px;
+        padding: 28px 22px;
+    }
+
+    .book-description h2 {
+        font-size: 27px;
+    }
+
+    .book-description p {
+        font-size: 13px;
+        line-height: 1.9;
+        text-align: left;
+    }
+}

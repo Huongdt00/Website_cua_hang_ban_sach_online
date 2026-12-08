@@ -1,0 +1,426 @@
+
+.checkout-page {
+    background: #fbf8f2;
+    min-height: 80vh;
+    padding: 55px 24px 90px;
+    color: #38291f;
+}
+
+.checkout-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.checkout-heading {
+    margin-bottom: 35px;
+}
+
+.checkout-heading > span {
+    color: #b17a3d;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.checkout-heading h1 {
+    margin: 12px 0;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(36px, 5vw, 56px);
+}
+
+.checkout-heading p {
+    color: #927d6b;
+}
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(300px, .85fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.checkout-form,
+.checkout-summary {
+    background: #fff;
+    border: 1px solid #eee1d1;
+    border-radius: 22px;
+    padding: 32px;
+}
+
+.checkout-form h2,
+.checkout-summary h2 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 25px;
+    margin: 0 0 25px;
+}
+
+.checkout-form h2:not(:first-child) {
+    margin-top: 35px;
+}
+
+.checkout-form > label:not(.payment-option) {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.checkout-form input[type="text"],
+.checkout-form input[type="tel"],
+.checkout-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #e8d9c8;
+    border-radius: 10px;
+    padding: 13px 15px;
+    font: inherit;
+    color: #38291f;
+    background: #fffdf9;
+    outline: none;
+}
+
+.checkout-form input:focus,
+.checkout-form textarea:focus {
+    border-color: #b78349;
+    box-shadow: 0 0 0 3px rgba(183, 131, 73, .12);
+}
+
+.checkout-form textarea {
+    resize: vertical;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    margin: 10px 0;
+    border: 1px solid #eee1d1;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.payment-option input {
+    accent-color: #a8753e;
+    width: 17px;
+    height: 17px;
+}
+
+.checkout-summary {
+    position: sticky;
+    top: 25px;
+}
+
+.checkout-product {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 17px 0;
+    border-bottom: 1px solid #eee5da;
+    font-size: 14px;
+}
+
+.checkout-product > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.checkout-product small {
+    color: #927d6b;
+}
+
+.checkout-product > strong {
+    white-space: nowrap;
+    color: #9b672f;
+}
+
+.checkout-total-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 20px;
+    color: #806d5b;
+}
+
+.final-total {
+    border-top: 1px solid #e9d9c7;
+    margin-top: 20px;
+    padding: 22px 0;
+    color: #38291f;
+    font-weight: 700;
+}
+
+.final-total strong {
+    color: #ae773b;
+    font-size: 23px;
+}
+
+.place-order-button {
+    width: 100%;
+    border: 0;
+    border-radius: 11px;
+    padding: 17px;
+    background: linear-gradient(110deg, #c99a5b, #9e6a32);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.place-order-button:hover {
+    filter: brightness(1.06);
+}
+
+.back-cart {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #a16c36;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.checkout-alert {
+    background: #fff0e9;
+    color: #a34227;
+    border: 1px solid #efc7b7;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+}
+
+@media (max-width: 800px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 500px) {
+    .checkout-page {
+        padding: 35px 14px 60px;
+    }
+
+    .checkout-form,
+    .checkout-summary {
+        padding: 22px 18px;
+    }
+}
+/* Thông tin chuyển khoản ngân hàng */
+.bank-transfer-box {
+    margin: 20px 0;
+    padding: 25px;
+    background: #fffaf3;
+    border: 1px solid #e8d4b8;
+    border-radius: 16px;
+}
+
+.bank-transfer-box h3 {
+    color: #573b27;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.bank-transfer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.bank-info {
+    flex: 1;
+    min-width: 230px;
+}
+
+.bank-info p {
+    margin: 12px 0;
+    color: #604b3b;
+}
+
+.bank-amount {
+    color: #b47b35;
+    font-weight: 700;
+    font-size: 19px;
+}
+
+.transfer-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px;
+    background: white;
+    border: 1px solid #e8d4b8;
+    border-radius: 8px;
+}
+
+.transfer-content span {
+    font-weight: 700;
+    color: #9b682e;
+}
+
+.transfer-content button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #b78343;
+    color: white;
+    cursor: pointer;
+}
+
+.bank-qr {
+    text-align: center;
+}
+
+.bank-qr img {
+    display: block;
+    width: 210px;
+    max-width: 100%;
+    height: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+.bank-qr p {
+    font-size: 13px;
+    color: #806b58;
+}
+
+.bank-warning {
+    margin-top: 20px;
+    padding: 12px;
+    background: #fff1dc;
+    border-radius: 8px;
+    color: #805522;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .bank-transfer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bank-qr {
+        width: 100%;
+    }
+
+    .bank-qr img {
+        margin: auto;
+    }
+}
+/* Thông tin chuyển khoản ngân hàng */
+.bank-transfer-box {
+    margin: 20px 0;
+    padding: 25px;
+    background: #fffaf3;
+    border: 1px solid #e8d4b8;
+    border-radius: 16px;
+}
+
+.bank-transfer-box h3 {
+    color: #573b27;
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.bank-transfer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.bank-info {
+    flex: 1;
+    min-width: 230px;
+}
+
+.bank-info p {
+    margin: 12px 0;
+    color: #604b3b;
+}
+
+.bank-amount {
+    color: #b47b35;
+    font-weight: 700;
+    font-size: 19px;
+}
+
+.transfer-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px;
+    background: white;
+    border: 1px solid #e8d4b8;
+    border-radius: 8px;
+}
+
+.transfer-content span {
+    font-weight: 700;
+    color: #9b682e;
+}
+
+.transfer-content button {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 6px;
+    background: #b78343;
+    color: white;
+    cursor: pointer;
+}
+
+.bank-qr {
+    text-align: center;
+}
+
+.bank-qr img {
+    display: block;
+    width: 210px;
+    max-width: 100%;
+    height: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+.bank-qr p {
+    font-size: 13px;
+    color: #806b58;
+}
+
+.bank-warning {
+    margin-top: 20px;
+    padding: 12px;
+    background: #fff1dc;
+    border-radius: 8px;
+    color: #805522;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+    .bank-transfer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .bank-qr {
+        width: 100%;
+    }
+
+    .bank-qr img {
+        margin: auto;
+    }
+}
