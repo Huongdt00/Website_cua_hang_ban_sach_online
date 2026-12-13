@@ -14,12 +14,32 @@ if (!$idSach || $idSach <= 0) {
     exit;
 }
 
-// Lấy thông tin sách và danh mục
+
+// Lấy thông tin sách, danh mục và tác giả
 $sql = "
-    SELECT s.*, d.ten_danh_muc
+    SELECT 
+        s.*,
+        d.ten_danh_muc,
+        tg.ten_tac_gia
     FROM sach s
+
     LEFT JOIN danh_muc d
         ON s.id_danh_muc = d.id_danh_muc
+
+    LEFT JOIN (
+        SELECT
+            stg.id_sach,
+            GROUP_CONCAT(
+                t.ten_tac_gia
+                SEPARATOR ', '
+            ) AS ten_tac_gia
+        FROM sach_tac_gia stg
+        INNER JOIN tac_gia t
+            ON stg.id_tac_gia = t.id_tac_gia
+        GROUP BY stg.id_sach
+    ) tg
+        ON s.id_sach = tg.id_sach
+
     WHERE s.id_sach = :id
     LIMIT 1
 ";
@@ -40,17 +60,29 @@ function e($value): string {
 }
 
 // Thông tin hiển thị
+
+// Thông tin hiển thị
 $tenSach = $sach['ten_sach'] ?? 'Chưa có tên sách';
-$tacGia = $sach['tac_gia']
-    ?? $sach['ten_tac_gia']
-    ?? 'Chưa cập nhật tác giả';
+
+$tacGia = !empty($sach['ten_tac_gia'])
+    ? $sach['ten_tac_gia']
+    : 'Chưa cập nhật tác giả';
 
 $nhaXuatBan = $sach['nha_xuat_ban'] ?? 'Chưa cập nhật';
+
 $danhMuc = $sach['ten_danh_muc'] ?? 'Chưa phân loại';
+
 $giaBan = (float)($sach['gia_ban'] ?? 0);
+
 $soLuongTon = (int)($sach['so_luong_ton'] ?? 0);
+
 $anhBia = $sach['anh_bia'] ?? '';
-$moTa = $sach['mo_ta'] ?? $sach['mo_ta_sach'] ?? 'Thông tin giới thiệu sách đang được cập nhật.';
+
+$moTa = trim($sach['mo_ta'] ?? '');
+
+if ($moTa === '') {
+    $moTa = 'Thông tin giới thiệu sách đang được cập nhật.';
+}
 
 // Thêm vào giỏ hàng
 // Thêm sách vào giỏ hàng
@@ -337,7 +369,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['them_gio_hang'])) {
 
             <h2>Giới thiệu sách</h2>
 
-            <p><?= nl2br(e($moTa)) ?></p>
+            <div class="book-description-content">
+    <?= nl2br(e($moTa)) ?>
+</div>
 
         </section>
 

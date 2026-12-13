@@ -1,29 +1,32 @@
-
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
 :root {
-    --cream: #f8f5ef;
-    --cream-deep: #eee6d9;
-    --paper: #fffefa;
-    --white: #ffffff;
+    --bg-page: #ffffff;
+    --bg-soft: #f7f7f7;
+    --bg-card: #ffffff;
+    --bg-media: #efefef;
 
-    --ink: #302319;
-    --ink-soft: #604b39;
-    --muted: #927e6b;
+    --ink: #222222;
+    --ink-soft: #555555;
+    --muted: #888888;
 
-    --gold: #bd8b4d;
-    --gold-light: #e2c18e;
-    --gold-dark: #95652f;
+    --orange: #f5931d;
+    --orange-dark: #dc7c08;
+    --orange-soft: #fff5e8;
 
-    --line: #e9dfd1;
-    --shadow: 0 18px 50px rgba(57, 39, 22, .08);
-    --shadow-hover: 0 24px 55px rgba(57, 39, 22, .14);
+    --line: #ebebeb;
+    --line-strong: #dcdcdc;
 
-    --serif: 'Playfair Display', Georgia, serif;
-    --sans: 'DM Sans', Arial, sans-serif;
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 12px 26px rgba(0, 0, 0, 0.1);
+
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -31,17 +34,17 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 100px;
+    scroll-padding-top: 130px;
 }
 
 body {
     min-height: 100vh;
     overflow-x: hidden;
-    background: var(--cream);
+    background: var(--bg-page);
     color: var(--ink);
-    font-family: var(--sans);
+    font-family: var(--font-sans);
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.6;
 }
 
 a {
@@ -64,7 +67,7 @@ img {
 }
 
 /* =========================
-   HEADER
+   1. HEADER + THANH NAV CAM KIỂU BOOK HOUSE
 ========================= */
 
 .site-header {
@@ -72,115 +75,79 @@ img {
     top: 0;
     z-index: 1000;
     width: 100%;
-    background: rgba(255, 254, 250, .94);
-    border-bottom: 1px solid rgba(189, 139, 77, .16);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    background: var(--bg-page);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
 }
 
 .header-inner {
-    width: min(1480px, calc(100% - 100px));
-    min-height: 88px;
+    width: min(1320px, calc(100% - 64px));
     margin: 0 auto;
+    padding: 16px 0 12px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 42px;
+    justify-content: space-between;
+    row-gap: 14px;
+    column-gap: 24px;
 }
 
 .brand {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex-shrink: 0;
     color: var(--ink);
-    font-size: 28px;
+    font-family: var(--font-sans);
+    font-size: 22px;
     font-weight: 700;
-    letter-spacing: -1.3px;
+    letter-spacing: -0.4px;
+    text-transform: uppercase;
 }
 
 .brand-symbol {
-    width: 49px;
-    height: 49px;
+    width: 38px;
+    height: 34px;
     display: grid;
     place-items: center;
-    border-radius: 15px;
-    color: white;
-    font-size: 25px;
-    background: linear-gradient(145deg, #d9ad70, #a87537);
-    box-shadow: 0 8px 22px rgba(153, 105, 49, .2);
+    border-radius: 6px;
+    color: #ffffff;
+    background: var(--orange);
+    font-size: 18px;
 }
 
 .brand-dot {
-    color: var(--gold);
-}
-
-.main-nav {
-    display: flex;
-    align-items: center;
-    gap: 34px;
-    white-space: nowrap;
-}
-
-.main-nav a {
-    position: relative;
-    padding: 12px 0;
-    color: #75624f;
-    font-size: 14px;
-    font-weight: 600;
-    transition: color .25s ease;
-}
-
-.main-nav a::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 3px;
-    left: 0;
-    height: 2px;
-    background: var(--gold);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform .25s ease;
-}
-
-.main-nav a:hover,
-.main-nav a.nav-active {
-    color: var(--gold-dark);
-}
-
-.main-nav a:hover::after,
-.main-nav a.nav-active::after {
-    transform: scaleX(1);
+    color: var(--orange);
 }
 
 .header-right {
     display: flex;
     align-items: center;
-    gap: 25px;
-    margin-left: auto;
+    gap: 18px;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 0;
 }
 
 .search-form {
-    width: clamp(250px, 30vw, 420px);
-    height: 48px;
+    width: min(520px, 100%);
+    height: 40px;
     display: flex;
     align-items: center;
     overflow: hidden;
-    border: 1px solid #e8ddcf;
-    border-radius: 12px;
-    background: #fff;
-    transition: border-color .25s ease, box-shadow .25s ease;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    background: #ffffff;
 }
 
 .search-form:focus-within {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 4px rgba(189, 139, 77, .10);
+    border-color: var(--orange);
 }
 
 .search-icon {
-    padding-left: 16px;
-    color: var(--gold-dark);
-    font-size: 25px;
+    padding-left: 12px;
+    color: var(--muted);
+    font-size: 16px;
 }
 
 .search-form input {
@@ -192,302 +159,337 @@ img {
     outline: 0;
     color: var(--ink);
     background: transparent;
+    font-size: 13px;
 }
 
 .search-form input::placeholder {
-    color: #a99a89;
+    color: #9a9a9a;
 }
 
 .search-form button {
+    width: 48px;
     height: 100%;
-    padding: 0 22px;
+    flex-shrink: 0;
     border: 0;
-    color: white;
+    color: #ffffff;
     font-size: 13px;
     font-weight: 700;
-    white-space: nowrap;
     cursor: pointer;
-    background: linear-gradient(135deg, #c99b5e, #9d6b34);
-    transition: filter .2s ease;
+    background: var(--orange);
+    transition: background 0.2s ease;
 }
 
 .search-form button:hover {
-    filter: brightness(1.08);
+    background: var(--orange-dark);
 }
 
 .account-link {
     flex-shrink: 0;
     color: var(--ink-soft);
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 12.5px;
+    font-weight: 600;
     white-space: nowrap;
-    transition: color .2s ease;
+    transition: color 0.2s ease;
 }
 
 .account-link:hover {
-    color: var(--gold-dark);
+    color: var(--orange-dark);
 }
 
-/* =========================
-   HERO - LAYOUT SANG TRỌNG
-========================= */
-
-.hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: 78px 0 72px;
-    background:
-        radial-gradient(ellipse at 78% 48%, rgba(222, 192, 147, .22), transparent 35%),
-        linear-gradient(120deg, #fbf8f2 0%, #f5eee3 58%, #eee2d0 100%);
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    top: -180px;
-    right: -150px;
-    z-index: -1;
-    width: 570px;
-    height: 570px;
-    border: 1px solid rgba(189, 139, 77, .13);
-    border-radius: 50%;
-    box-shadow:
-        0 0 0 45px rgba(189, 139, 77, .025),
-        0 0 0 90px rgba(189, 139, 77, .02);
-    pointer-events: none;
-}
-
-.hero-inner {
-    width: min(1440px, calc(100% - 100px));
-    min-height: 550px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+.cart-nav-link {
+    display: inline-flex;
     align-items: center;
-    gap: 65px;
+    gap: 6px;
 }
 
-.hero-copy {
-    position: relative;
-    z-index: 2;
-    max-width: 610px;
-    padding: 10px 0 25px;
-}
-
-.eyebrow {
-    display: flex;
+.cart-count {
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
-    color: var(--gold-dark);
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--orange);
+    color: #ffffff;
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 3px;
 }
 
-.eyebrow-line {
-    width: 34px;
-    height: 1px;
-    background: var(--gold);
-}
-
-.eyebrow-star {
-    color: var(--gold);
-    font-size: 22px;
-}
-
-.hero h1 {
-    max-width: 650px;
-    margin: 27px 0 23px;
-    color: #332319;
-    font-family: var(--serif);
-    font-size: clamp(48px, 5.1vw, 76px);
-    font-weight: 600;
-    line-height: 1.13;
-    letter-spacing: -2.5px;
-}
-
-.hero h1 span {
-    display: block;
-    color: #b78243;
+/* Thanh menu ngang nền cam đặc trưng */
+.main-nav {
+    order: 3;
+    flex-basis: 100%;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background: var(--orange);
+    border-radius: 2px;
+    overflow-x: auto;
     white-space: nowrap;
 }
 
+.main-nav a {
+    position: relative;
+    padding: 11px 0;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    transition: opacity 0.2s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.nav-active {
+    opacity: 0.85;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+}
+
+.main-nav a::after {
+    display: none;
+}
+
+/* =========================
+   2. HERO / BANNER HEADER (TỰ GẮN ẢNH CỦA BẠN)
+========================= */
+
+.hero,
+.hero-booknest {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 64px 0 56px;
+    background-color: #4a4a4a;
+    background-image:
+        linear-gradient(rgba(20, 20, 20, 0.52), rgba(20, 20, 20, 0.58)),
+        url("../images/header/trangchu/header-booknest.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero::before,
+.hero-booknest::before,
+.hero-booknest .hero-art {
+    display: none;
+    content: none;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    width: min(1320px, calc(100% - 64px));
+    min-height: 360px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: center;
+    gap: 44px;
+}
+
+.hero-copy {
+    max-width: 640px;
+    min-width: 0;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffd08a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.eyebrow-line {
+    width: 24px;
+    height: 1.5px;
+    background: var(--orange);
+}
+
+.eyebrow-star {
+    color: var(--orange);
+    font-size: 14px;
+}
+
+.hero h1,
+.hero-booknest h1 {
+    margin: 14px 0 12px;
+    color: #ffffff;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(38px, 4.4vw, 56px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.hero h1 span,
+.hero-booknest h1 span {
+    display: inline;
+    color: #ffffff;
+    font-style: italic;
+}
+
 .hero-description {
-    max-width: 520px;
-    color: #705d4a;
-    font-size: 15px;
-    line-height: 2;
+    max-width: 560px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 14px;
+    line-height: 1.65;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
 }
 
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 13px;
-    margin-top: 30px;
+    gap: 12px;
+    margin-top: 22px;
 }
 
 .button-primary,
 .button-secondary {
-    min-height: 52px;
+    min-height: 40px;
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    gap: 17px;
-    padding: 0 22px;
-    border-radius: 10px;
-    font-size: 13px;
+    gap: 8px;
+    padding: 0 20px;
+    border-radius: 3px;
+    font-size: 11.5px;
     font-weight: 700;
-    transition:
-        transform .25s ease,
-        box-shadow .25s ease,
-        background .25s ease;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
 }
 
 .button-primary {
-    color: #fff;
-    border: 1px solid #ad793b;
-    background: linear-gradient(135deg, #cda064, #a87336);
-    box-shadow: 0 10px 22px rgba(151, 102, 47, .17);
+    color: #ffffff;
+    border: 1px solid #ffffff;
+    background: rgba(25, 25, 25, 0.72);
 }
 
 .button-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 28px rgba(151, 102, 47, .24);
+    background: var(--orange);
+    border-color: var(--orange);
 }
 
 .button-secondary {
-    color: #624a32;
-    border: 1px solid #e3d3bd;
-    background: rgba(255, 254, 250, .82);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.14);
 }
 
 .button-secondary:hover {
-    transform: translateY(-3px);
-    background: #fff;
-    box-shadow: var(--shadow);
+    background: rgba(255, 255, 255, 0.26);
 }
 
 .hero-note {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-top: 27px;
-    color: #927c63;
-    font-size: 11px;
+    gap: 8px;
+    margin-top: 16px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 12px;
 }
 
 .note-dot {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
-    background: #b88a4e;
-    box-shadow: 0 0 0 4px rgba(184, 138, 78, .12);
+    background: var(--orange);
 }
 
 .hero-stat {
     display: flex;
     align-items: center;
-    gap: 25px;
-    margin-top: 37px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(166, 130, 88, .22);
+    gap: 22px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
 }
 
 .hero-stat div:not(.stat-divider) {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 2px;
 }
 
 .hero-stat strong {
-    color: #604326;
-    font-family: var(--serif);
-    font-size: 25px;
-    line-height: 1.2;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
 }
 
 .hero-stat span {
-    color: #927d68;
-    font-size: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 11px;
 }
 
 .stat-divider {
     width: 1px;
-    height: 38px;
-    background: #dfd0bc;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.25);
 }
 
-/* Ảnh hero */
-
+/* Khung hình phụ bên phải Hero */
 .hero-visual {
     position: relative;
     min-width: 0;
-    padding: 20px 0;
-    perspective: 1200px;
 }
 
 .image-frame {
     position: relative;
-    height: 490px;
+    height: 310px;
     overflow: hidden;
-    border: 8px solid rgba(255, 255, 255, .72);
-    border-radius: 22px;
-    background: #211c19;
-    box-shadow:
-        0 28px 65px rgba(54, 38, 23, .18),
-        0 5px 15px rgba(54, 38, 23, .08);
-    transform: rotateY(-3deg) rotateX(1deg);
-    transition: transform .5s ease, box-shadow .5s ease;
-}
-
-.image-frame:hover {
-    transform: rotateY(0) rotateX(0) translateY(-5px);
-    box-shadow: var(--shadow-hover);
+    border: 4px solid #ffffff;
+    border-radius: 4px;
+    background: #333333;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
 }
 
 .hero-image {
+    content: url("../images/header/trangchu/hinhanh.png");
     width: 100%;
     height: 100%;
     display: block;
     object-fit: cover;
     object-position: center;
-    filter: brightness(1.08) contrast(1.06) saturate(1.05);
-    transition: transform .8s ease;
 }
-
-.image-frame:hover .hero-image {
-    transform: scale(1.035);
-}
-
 .image-frame::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        180deg,
-        transparent 55%,
-        rgba(20, 15, 11, .66) 100%
-    );
+    background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.65) 100%);
     pointer-events: none;
 }
 
 .image-caption {
     position: absolute;
-    right: 24px;
-    bottom: 23px;
-    left: 24px;
+    right: 16px;
+    bottom: 14px;
+    left: 16px;
     z-index: 2;
     display: flex;
     align-items: center;
-    gap: 13px;
-    color: white;
+    gap: 10px;
+    color: #ffffff;
 }
 
 .caption-star {
-    color: #e9c78e;
-    font-size: 30px;
+    color: var(--orange);
+    font-size: 20px;
 }
 
 .image-caption strong,
@@ -496,90 +498,84 @@ img {
 }
 
 .image-caption strong {
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .image-caption small {
-    margin-top: 3px;
-    color: rgba(255, 255, 255, .72);
-    font-size: 11px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 11.5px;
 }
 
 .floating-label {
     position: absolute;
     z-index: 3;
-    padding: 11px 16px;
-    border: 1px solid rgba(255, 255, 255, .8);
-    border-radius: 8px;
-    color: #715538;
-    background: rgba(255, 253, 248, .92);
-    box-shadow: 0 12px 30px rgba(57, 39, 22, .10);
-    backdrop-filter: blur(10px);
+    padding: 6px 12px;
+    border-radius: 3px;
+    color: #ffffff;
+    background: var(--orange);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
 }
 
 .label-top {
-    top: 0;
-    right: -22px;
-    font-size: 10px;
+    top: 12px;
+    right: 12px;
 }
 
 .label-top span {
-    margin-right: 7px;
-    color: var(--gold);
+    margin-right: 4px;
 }
 
 .label-bottom {
-    bottom: 0;
-    left: -22px;
-    color: #8d6b42;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(20, 20, 20, 0.85);
 }
 
 .hero-bottom {
-    width: min(1440px, calc(100% - 100px));
-    margin: 48px auto 0;
-    padding-top: 17px;
+    position: relative;
+    z-index: 2;
+    width: min(1320px, calc(100% - 64px));
+    margin: 28px auto 0;
+    padding-top: 12px;
     display: flex;
     justify-content: space-between;
     gap: 20px;
-    border-top: 1px solid rgba(166, 130, 88, .22);
-    color: #9a846b;
-    font-size: 9px;
-    letter-spacing: 1.5px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 11px;
 }
 
 .hero-bottom a {
-    color: #8b663a;
-    font-weight: 700;
+    color: #ffb966;
+    font-weight: 600;
 }
 
 /* =========================
-   SERVICE STRIP
+   3. DẢI 4 TIỆN ÍCH NGANG (GIỐNG 30-DAYS / FREE SHIPPING)
 ========================= */
 
 .service-strip {
-    position: relative;
-    z-index: 5;
-    width: min(1380px, calc(100% - 100px));
+    width: min(1320px, calc(100% - 64px));
     margin: 0 auto;
-    padding: 25px 15px;
+    padding: 28px 0;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border: 1px solid #ece2d5;
-    border-radius: 16px;
-    background: var(--paper);
-    box-shadow: 0 14px 40px rgba(63, 43, 25, .055);
+    gap: 20px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-page);
 }
 
 .service-item {
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 7px 22px;
-    border-right: 1px solid #eee5da;
+    padding: 6px 14px;
+    border-right: 1px solid var(--line);
 }
 
 .service-item:last-child {
@@ -587,201 +583,204 @@ img {
 }
 
 .service-icon {
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    border-radius: 13px;
-    color: #a9783e;
-    background: #f5ecdf;
-    font-size: 22px;
+    border-radius: 50%;
+    color: var(--orange);
+    background: var(--orange-soft);
+    font-size: 19px;
 }
 
 .service-item strong {
     display: block;
-    color: #4d3928;
+    color: var(--ink);
     font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
 }
 
 .service-item p {
-    margin-top: 3px;
-    color: #9a8876;
-    font-size: 10px;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 12px;
 }
 
 /* =========================
-   SECTION CHUNG
+   4. SECTION CHUNG & TIÊU ĐỀ CĂN GIỮA KIỂU FEATURED BOOKS
 ========================= */
 
 .section-shell {
-    width: min(1320px, calc(100% - 100px));
+    width: min(1320px, calc(100% - 64px));
     margin: 0 auto;
 }
 
 .category-section {
-    padding: 95px 0 45px;
+    padding: 44px 0 18px;
+    background: var(--bg-page);
+    background-image: none;
 }
 
 .books-section {
-    padding: 65px 0 85px;
+    padding: 36px 0 56px;
+    background: var(--bg-page);
+    background-image: none;
 }
 
 .section-heading {
     display: flex;
-    justify-content: space-between;
-    align-items: end;
-    gap: 25px;
-    margin-bottom: 30px;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    margin-bottom: 28px;
 }
 
 .section-kicker {
     display: block;
-    margin-bottom: 10px;
-    color: var(--gold-dark);
-    font-size: 10px;
+    color: var(--orange-dark);
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 2.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
 }
 
 .section-heading h2 {
-    color: #38281c;
-    font-family: var(--serif);
-    font-size: clamp(30px, 3vw, 42px);
-    font-weight: 600;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
     line-height: 1.25;
 }
 
 .section-heading p {
-    margin-top: 9px;
-    color: #8e7c69;
-    font-size: 13px;
+    max-width: 620px;
+    color: var(--muted);
+    font-size: 12.5px;
 }
 
 .section-number {
-    flex-shrink: 0;
-    padding-bottom: 5px;
-    color: #a18a70;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
+    color: var(--orange-dark);
+    font-size: 11.5px;
+    font-weight: 600;
 }
 
 /* =========================
-   DANH MỤC
+   5. DANH MỤC
 ========================= */
 
 .category-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
     gap: 14px;
 }
 
 .category-card {
-    min-height: 76px;
+    min-height: 58px;
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 17px 19px;
-    border: 1px solid #e9dfd1;
-    border-radius: 12px;
-    color: #58432e;
-    background: #fffefa;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--ink);
+    background: var(--bg-card);
     font-size: 13px;
     font-weight: 600;
-    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    transition: all 0.2s ease;
 }
 
 .category-card:hover,
 .category-card.category-selected {
-    transform: translateY(-4px);
-    border-color: #cba36f;
-    box-shadow: 0 12px 25px rgba(82, 57, 31, .08);
-}
-
-.category-card.category-selected {
-    background: #fbf3e7;
+    border-color: var(--orange);
+    background: var(--orange-soft);
+    color: var(--orange-dark);
 }
 
 .category-icon {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     display: grid;
     place-items: center;
-    border-radius: 10px;
-    color: #a97940;
-    background: #f4eadb;
-    font-size: 20px;
+    border-radius: 3px;
+    color: var(--orange);
+    background: var(--bg-soft);
+    font-size: 17px;
 }
 
 .category-arrow {
     margin-left: auto;
-    color: #b58a55;
-    font-size: 17px;
+    color: var(--muted);
+    font-size: 15px;
 }
 
 /* =========================
-   BOOK GRID
+   6. LƯỚI SÁCH KIỂU FEATURED BOOKS
 ========================= */
 
 .book-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 23px;
+    gap: 24px;
 }
 
 .book-card {
     min-width: 0;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
-    border: 1px solid #ece3d8;
-    border-radius: 14px;
-    background: #fffefa;
-    box-shadow: 0 8px 24px rgba(54, 38, 23, .045);
-    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--bg-card);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .book-card:hover {
-    transform: translateY(-7px);
-    border-color: #d8c2a4;
-    box-shadow: 0 20px 38px rgba(54, 38, 23, .12);
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-hover);
 }
 
 .book-cover {
     position: relative;
-    height: 285px;
+    height: 270px;
     display: flex;
     justify-content: center;
     align-items: center;
     overflow: hidden;
-    background: linear-gradient(145deg, #f2e9dc, #e8dac7);
+    background: var(--bg-media);
 }
 
 .book-cover img {
     width: 100%;
     height: 100%;
     display: block;
-    padding: 14px;
-    object-fit: contain;
-    transition: transform .5s ease;
+    object-fit: cover;
+    transition: transform 0.35s ease;
 }
 
 .book-card:hover .book-cover img {
-    transform: scale(1.055);
+    transform: scale(1.04);
 }
 
 .cover-placeholder {
-    width: 76%;
+    width: 72%;
     height: 82%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 13px;
-    padding: 20px;
-    color: #fff7eb;
+    gap: 8px;
+    padding: 14px;
+    color: #ffffff;
     text-align: center;
-    background: linear-gradient(145deg, #9b774d, #493321);
-    box-shadow: 8px 12px 22px rgba(55, 35, 19, .18);
+    background: linear-gradient(150deg, #3b3b3b, #1d1d1d);
 }
 
 .cover-placeholder[hidden] {
@@ -789,36 +788,37 @@ img {
 }
 
 .cover-placeholder span {
-    color: #e9c991;
-    font-size: 32px;
+    color: var(--orange);
+    font-size: 26px;
 }
 
 .cover-placeholder strong {
-    font-family: var(--serif);
-    font-size: 17px;
+    font-family: var(--font-serif);
+    font-size: 15px;
 }
 
 .cover-placeholder small {
-    color: #e8c995;
-    font-size: 8px;
-    letter-spacing: 1.7px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 9px;
+    letter-spacing: 1.4px;
 }
 
 .cover-overlay {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
-    padding: 9px;
-    border-radius: 7px;
-    color: white;
-    background: rgba(47, 32, 20, .82);
-    font-size: 11px;
-    font-weight: 600;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 9px 12px;
+    color: #ffffff;
+    background: rgba(245, 147, 29, 0.94);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
     text-align: center;
     opacity: 0;
-    transform: translateY(7px);
-    transition: .25s ease;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .book-card:hover .cover-overlay {
@@ -827,40 +827,40 @@ img {
 }
 
 .book-info {
-    padding: 17px 17px 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 16px 14px;
 }
 
 .book-category {
     display: inline-block;
-    margin-bottom: 7px;
-    color: #a77a43;
+    margin-bottom: 5px;
+    color: var(--muted);
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: .4px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
 }
 
 .book-info h3 {
-    min-height: 46px;
-    color: #38281c;
-    font-family: var(--serif);
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1.45;
-}
-
-.book-info h3 a {
-    transition: color .2s ease;
+    min-height: 40px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.4;
 }
 
 .book-info h3 a:hover {
-    color: var(--gold-dark);
+    color: var(--orange-dark);
 }
 
 .publisher {
-    min-height: 20px;
-    margin-top: 6px;
-    color: #9b8a78;
-    font-size: 10px;
+    min-height: 18px;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
 }
 
 .book-bottom {
@@ -868,87 +868,82 @@ img {
     justify-content: space-between;
     align-items: center;
     gap: 8px;
-    margin-top: 14px;
+    margin-top: auto;
     padding-top: 12px;
-    border-top: 1px solid #eee6dc;
+    border-top: 1px solid var(--line);
 }
 
 .book-price {
-    color: #98652e;
+    color: var(--orange-dark);
     font-size: 15px;
     font-weight: 700;
 }
 
 .stock-status {
-    color: #66805c;
-    font-size: 9px;
+    color: #2d7a46;
+    font-size: 11px;
+    font-weight: 600;
     white-space: nowrap;
 }
 
 .stock-status.out-stock {
-    color: #b45f50;
+    color: #c0392b;
 }
 
 /* =========================
-   EMPTY STATE
+   7. EMPTY STATE & BANNER CUỐI (PHONG CÁCH 2 BANNER NGANG)
 ========================= */
 
 .empty-state {
-    padding: 55px 25px;
-    border: 1px dashed #d9c6ab;
-    border-radius: 15px;
-    color: #88735d;
-    background: rgba(255, 254, 250, .8);
+    padding: 44px 24px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 3px;
+    color: var(--ink-soft);
+    background: var(--bg-soft);
     text-align: center;
 }
 
 .empty-state > span {
     display: block;
-    margin-bottom: 12px;
-    color: var(--gold);
-    font-size: 37px;
+    margin-bottom: 10px;
+    color: var(--orange);
+    font-size: 32px;
 }
 
 .empty-state h3 {
-    margin-bottom: 8px;
-    color: #493524;
-    font-family: var(--serif);
-    font-size: 24px;
+    margin-bottom: 6px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 18px;
 }
 
 .empty-state p {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
     font-size: 13px;
 }
 
-/* =========================
-   BANNER CUỐI
-========================= */
-
 .reading-banner {
     position: relative;
-    min-height: 230px;
-    margin-top: 5px;
-    margin-bottom: 85px;
-    padding: 40px 48px;
+    min-height: 150px;
+    margin-top: 12px;
+    margin-bottom: 56px;
+    padding: 28px 34px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 30px;
+    gap: 24px;
     overflow: hidden;
-    border: 1px solid #e5d4bb;
-    border-radius: 16px;
-    background:
-        radial-gradient(circle at 88% 20%, rgba(212, 171, 111, .25), transparent 28%),
-        linear-gradient(115deg, #fffaf1, #f0e2cd);
+    border-radius: 3px;
+    color: #ffffff;
+    background: linear-gradient(95deg, #169a88 0%, #117a6c 100%);
 }
 
 .banner-decoration {
     position: absolute;
-    top: -60px;
-    right: 34%;
-    color: rgba(177, 133, 75, .10);
-    font-size: 230px;
+    top: -40px;
+    right: 26%;
+    color: rgba(255, 255, 255, 0.08);
+    font-size: 180px;
     pointer-events: none;
 }
 
@@ -958,113 +953,96 @@ img {
 }
 
 .reading-banner h2 {
-    color: #3c2b1e;
-    font-family: var(--serif);
-    font-size: clamp(25px, 3vw, 35px);
-    line-height: 1.35;
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
 }
 
 .reading-banner p {
-    margin-top: 9px;
-    color: #89745d;
-    font-size: 12px;
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 13px;
 }
 
 .reading-banner .button-primary {
     position: relative;
     z-index: 1;
     flex-shrink: 0;
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #ffffff;
+}
+
+.reading-banner .button-primary:hover {
+    background: var(--orange-dark);
+    border-color: var(--orange-dark);
 }
 
 /* =========================
-   FOOTER
+   8. FOOTER
 ========================= */
 
 .site-footer {
-    min-height: 115px;
-    padding: 28px 50px;
+    min-height: 88px;
+    padding: 24px 32px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 18px 30px;
-    border-top: 1px solid #e8dfd3;
-    color: #927e6b;
-    background: #fffefa;
+    gap: 16px 24px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    background: var(--bg-soft);
 }
 
 .footer-brand {
-    font-size: 21px;
+    font-size: 18px;
 }
 
 .footer-brand .brand-symbol {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    font-size: 19px;
+    width: 30px;
+    height: 28px;
+    font-size: 14px;
 }
 
 .site-footer p {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .footer-copy {
-    font-size: 9px;
-    letter-spacing: 1px;
+    font-size: 11px;
 }
 
 /* =========================
-   RESPONSIVE - TABLET
+   RESPONSIVE
 ========================= */
 
 @media (max-width: 1100px) {
-    .header-inner {
-        width: calc(100% - 50px);
-        gap: 25px;
-    }
-
-    .main-nav {
-        gap: 20px;
-    }
-
-    .header-right {
-        gap: 15px;
-    }
-
-    .search-form {
-        width: 250px;
+    .header-inner,
+    .hero-inner,
+    .hero-bottom,
+    .service-strip,
+    .section-shell {
+        width: calc(100% - 40px);
     }
 
     .hero-inner {
-        width: calc(100% - 70px);
-        gap: 35px;
+        grid-template-columns: 1fr;
+        gap: 28px;
     }
 
-    .hero h1 {
-        font-size: clamp(43px, 5.2vw, 60px);
-    }
-
-    .image-frame {
-        height: 420px;
-    }
-
-    .section-shell,
     .service-strip {
-        width: calc(100% - 70px);
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .book-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-
-    .service-item {
-        padding: 7px 13px;
-    }
 }
-
-/* =========================
-   RESPONSIVE - MOBILE
-========================= */
 
 @media (max-width: 760px) {
     .site-header {
@@ -1072,224 +1050,60 @@ img {
     }
 
     .header-inner {
-        width: calc(100% - 32px);
-        min-height: auto;
-        padding: 13px 0;
-        flex-wrap: wrap;
-        gap: 12px;
+        width: calc(100% - 28px);
+        padding: 12px 0;
+        gap: 10px;
     }
 
     .brand {
-        font-size: 23px;
-    }
-
-    .brand-symbol {
-        width: 42px;
-        height: 42px;
-        border-radius: 12px;
-    }
-
-    .main-nav {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 10px;
-    }
-
-    .main-nav a {
-        font-size: 12px;
-    }
-
-    .header-right {
-        flex: 1;
-        gap: 10px;
-    }
-
-    .search-form {
-        width: 100%;
-        height: 42px;
-    }
-
-    .search-form button {
-        padding: 0 12px;
-    }
-
-    .account-link {
-        font-size: 11px;
-    }
-
-    .hero {
-        padding: 48px 0 35px;
-    }
-
-    .hero-inner {
-        width: calc(100% - 38px);
-        display: flex;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 35px;
-    }
-
-    .hero-copy {
-        max-width: none;
-        padding: 0;
-    }
-
-    .hero h1 {
-        margin: 22px 0 17px;
-        font-size: clamp(42px, 9vw, 58px);
-        letter-spacing: -1.7px;
-    }
-
-    .hero h1 span {
-        white-space: normal;
-    }
-
-    .hero-description {
-        font-size: 13px;
-    }
-
-    .hero-stat {
-        margin-top: 25px;
-    }
-
-    .hero-visual {
-        padding: 12px 5px 18px;
-    }
-
-    .image-frame {
-        height: 300px;
-        border-width: 5px;
-        border-radius: 15px;
-        transform: none;
-    }
-
-    .floating-label {
-        padding: 8px 11px;
-    }
-
-    .label-top {
-        right: -3px;
-        font-size: 9px;
-    }
-
-    .label-bottom {
-        left: -3px;
-        font-size: 8px;
-    }
-
-    .hero-bottom {
-        width: calc(100% - 38px);
-        margin-top: 30px;
-        font-size: 7px;
-    }
-
-    .service-strip {
-        width: calc(100% - 30px);
-        margin-top: 20px;
-        padding: 12px 8px;
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .service-item {
-        padding: 13px 8px;
-        gap: 9px;
-        border-right: 0;
-    }
-
-    .service-item:nth-child(odd) {
-        border-right: 1px solid #eee5da;
-    }
-
-    .service-item:nth-child(-n+2) {
-        border-bottom: 1px solid #eee5da;
-    }
-
-    .service-icon {
-        width: 38px;
-        height: 38px;
         font-size: 18px;
     }
 
-    .service-item strong {
-        font-size: 10px;
+    .main-nav {
+        padding: 0 12px;
+        gap: 16px;
     }
 
-    .service-item p {
-        font-size: 9px;
+    .hero,
+    .hero-booknest {
+        padding: 36px 0 28px;
     }
 
+    .hero-inner,
+    .hero-bottom,
+    .service-strip,
     .section-shell {
-        width: calc(100% - 34px);
+        width: calc(100% - 28px);
     }
 
-    .category-section {
-        padding-top: 65px;
+    .image-frame {
+        height: 220px;
     }
 
-    .books-section {
-        padding: 45px 0 60px;
-    }
-
-    .section-heading {
-        align-items: flex-start;
-    }
-
-    .section-number {
-        display: none;
-    }
-
-    .section-heading h2 {
-        font-size: 29px;
-    }
-
-    .section-heading p {
-        font-size: 12px;
-    }
-
-    .category-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .service-strip {
+        grid-template-columns: 1fr;
         gap: 10px;
     }
 
-    .category-card {
-        min-height: 65px;
-        gap: 8px;
-        padding: 11px;
-        font-size: 11px;
+    .service-item {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 10px;
     }
 
-    .category-icon {
-        width: 30px;
-        height: 30px;
-        font-size: 16px;
+    .service-item:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
     }
 
+    .category-list,
     .book-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 13px;
+        gap: 12px;
     }
 
     .book-cover {
-        height: 210px;
-    }
-
-    .book-info {
-        padding: 12px;
-    }
-
-    .book-info h3 {
-        min-height: 42px;
-        font-size: 14px;
-    }
-
-    .book-price {
-        font-size: 13px;
-    }
-
-    .book-bottom {
-        align-items: flex-start;
-        flex-direction: column;
+        height: 190px;
     }
 
     .cover-overlay {
@@ -1297,83 +1111,31 @@ img {
     }
 
     .reading-banner {
-        min-height: auto;
-        margin-bottom: 55px;
-        padding: 27px 23px;
-        align-items: flex-start;
+        padding: 22px 18px;
         flex-direction: column;
-    }
-
-    .reading-banner h2 {
-        font-size: 26px;
+        align-items: flex-start;
     }
 
     .site-footer {
-        padding: 28px 20px;
-        justify-content: center;
+        padding: 20px 16px;
         flex-direction: column;
         text-align: center;
     }
 }
 
-@media (max-width: 420px) {
-    .header-inner {
-        width: calc(100% - 26px);
-    }
-
+@media (max-width: 440px) {
     .header-right {
-        order: 4;
         flex-basis: 100%;
     }
 
-    .hero h1 {
-        font-size: 39px;
-    }
-
-    .hero-actions {
-        align-items: stretch;
-        flex-direction: column;
-    }
-
-    .button-primary,
-    .button-secondary {
-        width: 100%;
-    }
-
-    .image-frame {
-        height: 240px;
-    }
-
-    .service-strip {
-        grid-template-columns: 1fr;
-    }
-
-    .service-item,
-    .service-item:nth-child(odd) {
-        border-right: 0;
-        border-bottom: 1px solid #eee5da;
-    }
-
-    .service-item:last-child {
-        border-bottom: 0;
-    }
-
     .book-cover {
-        height: 175px;
-    }
-
-    .book-info h3 {
-        font-size: 13px;
+        height: 160px;
     }
 }
 
-/* =========================
-   ACCESSIBILITY
-========================= */
-
 :focus-visible {
-    outline: 3px solid rgba(189, 139, 77, .55);
-    outline-offset: 3px;
+    outline: 2.5px solid rgba(245, 147, 29, 0.6);
+    outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1381,348 +1143,47 @@ img {
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
+        animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
-.hero-booknest .hero-art {
+
+/* Fix phần trên bìa sách bị che do CSS / lớp phủ */
+.book-cover::before,
+.book-cover::after {
+    content: none !important;
     display: none !important;
 }
 
-/* ==========================================
-   BOOKNEST - HERO FULL BACKGROUND IMAGE
-========================================== */
-
-.hero-booknest {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    align-items: center;
-    gap: 55px;
-
-    width: 100%;
-    min-height: 750px;
-    padding: 125px 7% 100px;
-    overflow: hidden;
-
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(255, 248, 235, 0.78) 0%,
-            rgba(255, 247, 232, 0.55) 38%,
-            rgba(255, 247, 232, 0.18) 72%,
-            rgba(255, 247, 232, 0.08) 100%
-        ),
-        url("../images/header/trangchu/header-booknest.png");
-
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
+.book-cover > img {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    margin-top: 0 !important;
+    z-index: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    padding: 12px !important;
+    object-fit: contain !important;
+    object-position: top center !important;
+    transform: none !important;
 }
 
-/* Lớp phủ ánh sáng */
-.hero-booknest::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-
-    background:
-        radial-gradient(
-            circle at 72% 45%,
-            rgba(255, 198, 104, 0.15),
-            transparent 35%
-        ),
-        linear-gradient(
-            180deg,
-            rgba(255, 250, 240, 0.08),
-            rgba(73, 48, 30, 0.10)
-        );
+.book-card:hover .book-cover > img {
+    transform: scale(1.02) !important;
 }
 
-/* Nội dung chữ */
-.hero-booknest .hero-copy {
-    position: relative;
-    z-index: 2;
+/* Giữ .cover-overlay chỉ hiện khi hover và không che mất phần đầu khung khi chưa hover */
+.book-cover .cover-overlay {
+    z-index: 2 !important;
+    top: auto !important;
+    bottom: 10px !important;
 }
 
-/* Ảnh minh họa bên phải */
-.hero-booknest .hero-visual {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-}
-
-.hero-booknest .image-frame {
-    width: 100%;
-    height: 480px;
-    overflow: hidden;
-    border-radius: 28px;
-    border: 1px solid rgba(255,255,255,0.55);
-
-    box-shadow:
-        0 25px 70px rgba(40, 29, 19, 0.25),
-        0 0 40px rgba(255, 205, 125, 0.20);
-}
-
-.hero-booknest .hero-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-/* Responsive */
-@media (max-width: 1000px) {
-    .hero-booknest {
-        grid-template-columns: 1fr 1fr;
-        gap: 25px;
-        padding-right: 5%;
-        padding-left: 5%;
-        min-height: 680px;
-    }
-
-    .hero-booknest .image-frame {
-        height: 360px;
-    }
-}
-
-@media (max-width: 760px) {
-    .hero-booknest {
-        display: flex;
-        flex-direction: column;
-        min-height: auto;
-        padding: 65px 22px 90px;
-        background-position: 58% center;
-    }
-
-    .hero-booknest .hero-visual {
-        width: 100%;
-    }
-
-    .hero-booknest .image-frame {
-        height: 280px;
-    }
-}
-
-/* ==========================================
-   FIX HERO BOOKNEST - KHÔI PHỤC BỐ CỤC 2 CỘT
-========================================== */
-
-/* Section Hero chỉ làm nhiệm vụ chứa nền ảnh */
-.hero-booknest {
-    display: block !important;
-    position: relative;
-    isolation: isolate;
-    width: 100%;
-    min-height: auto;
-    padding: 78px 0 72px;
-    overflow: hidden;
-
-    background-image:
-        linear-gradient(
-            90deg,
-            rgba(255, 248, 235, 0.78) 0%,
-            rgba(255, 247, 232, 0.55) 38%,
-            rgba(255, 247, 232, 0.18) 72%,
-            rgba(255, 247, 232, 0.08) 100%
-        ),
-        url("../images/header/trangchu/header-booknest.png");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-/* Khôi phục bố cục 2 cột cho nội dung bên trong */
-.hero-booknest .hero-inner {
-    width: min(1440px, calc(100% - 100px));
-    min-height: 550px;
-    margin: 0 auto;
-
-    display: grid !important;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    align-items: center;
-    gap: 65px;
-}
-
-/* Phần chữ bên trái */
-.hero-booknest .hero-copy {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    max-width: 610px;
-    min-width: 0;
-}
-
-/* Tiêu đề không bị bóp hẹp */
-.hero-booknest .hero h1,
-.hero-booknest h1 {
-    max-width: 650px;
-    font-size: clamp(48px, 5.1vw, 76px);
-    line-height: 1.13;
-    letter-spacing: -2.5px;
-}
-
-.hero-booknest h1 span {
-    display: block;
-    white-space: nowrap;
-}
-
-/* Ảnh bên phải */
-.hero-booknest .hero-visual {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    min-width: 0;
-    padding: 20px 0;
-}
-
-.hero-booknest .image-frame {
-    width: 100%;
-    height: 490px;
-    overflow: hidden;
-    border-radius: 22px;
-}
-
-.hero-booknest .hero-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-}
-
-/* Dòng cuối Hero */
-.hero-booknest .hero-bottom {
-    position: relative;
-    z-index: 2;
-    width: min(1440px, calc(100% - 100px));
-    margin: 48px auto 0;
-}
-
-/* TABLET */
-@media (max-width: 1100px) {
-    .hero-booknest .hero-inner {
-        width: calc(100% - 70px);
-        gap: 35px;
-    }
-
-    .hero-booknest h1 {
-        font-size: clamp(42px, 5vw, 60px);
-    }
-
-    .hero-booknest .image-frame {
-        height: 400px;
-    }
-}
-
-/* MOBILE */
-@media (max-width: 760px) {
-    .hero-booknest {
-        padding: 48px 0 35px;
-        background-position: 58% center;
-    }
-
-    .hero-booknest .hero-inner {
-        width: calc(100% - 38px);
-        min-height: auto;
-        display: flex !important;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 30px;
-    }
-
-    .hero-booknest .hero-copy {
-        max-width: none;
-    }
-
-    .hero-booknest h1 {
-        font-size: clamp(40px, 9vw, 58px);
-    }
-
-    .hero-booknest h1 span {
-        white-space: normal;
-    }
-
-    .hero-booknest .hero-visual {
-        width: 100%;
-    }
-
-    .hero-booknest .image-frame {
-        height: 300px;
-    }
-
-    .hero-booknest .hero-bottom {
-        width: calc(100% - 38px);
-        margin-top: 30px;
-    }
-}
-
-
-/* =================================
-   ẢNH NỀN CHO PHẦN NỘI DUNG BÊN DƯỚI
-================================= */
-
-.category-section,
-.books-section {
-    position: relative;
-    isolation: isolate;
-
-    background-image:
-        linear-gradient(
-            rgba(248, 245, 239, 0.78),
-            rgba(248, 245, 239, 0.82)
-        ),
-        url("../images/header/trangchu/nen-thu-vien.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
-
-/* Giữ nội dung nằm trên ảnh nền */
-.category-section > *,
-.books-section > * {
-    position: relative;
-    z-index: 1;
-}
-
-/* Giữ thẻ danh mục và sách rõ ràng */
-.category-card,
-.book-card {
-    background-color: rgba(255, 254, 250, 0.94);
-}
-
-/* Hiển thị tốt trên điện thoại */
-@media (max-width: 760px) {
-    .category-section,
-    .books-section {
-        background-attachment: scroll;
-    }
-}
-
-.cart-nav-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.cart-count {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 21px;
-    height: 21px;
-    padding: 0 6px;
-    border-radius: 50px;
-    background: #b77b3e;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
+.book-card:not(:hover) .book-cover .cover-overlay {
+    opacity: 0 !important;
+    pointer-events: none !important;
 }

@@ -1,14 +1,27 @@
-
 <?php
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
 
 // Khởi tạo xử lý đăng nhập
 $auth = new AuthController($conn);
 
-// Nếu đã đăng nhập thì chuyển về trang chủ
+// Khởi tạo xử lý đăng nhập
+$auth = new AuthController($conn);
+
+// Nếu đã đăng nhập thì chuyển theo quyền tài khoản
 if (!empty($_SESSION['khach_hang'])) {
-    header('Location: ../index.php');
+
+    if (($_SESSION['khach_hang']['vai_tro'] ?? '') === 'quan_ly') {
+        header('Location: ../admin/books.php');
+    } else {
+        header('Location: ../index.php');
+    }
+
     exit;
 }
 
@@ -32,9 +45,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $result = $auth->login($taiKhoan, $matKhau);
 
             if (!empty($result['success'])) {
-                header('Location: ../index.php');
-                exit;
-            }
+
+    if (($_SESSION['khach_hang']['vai_tro'] ?? '') === 'quan_ly') {
+        header('Location: ../admin/books.php');
+    } else {
+        header('Location: ../index.php');
+    }
+
+    exit;
+}
 
             $error = $result['message'] ?? 'Đăng nhập thất bại.';
         }

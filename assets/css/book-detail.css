@@ -1,335 +1,455 @@
+/* =========================
+   TRANG CHI TIẾT SÁCH - ĐỒNG BỘ GIAO DIỆN SÁNG & CAM
+========================= */
+
+:root {
+    --detail-bg: #ffffff;
+    --detail-soft: #f7f7f7;
+    --detail-media: #efefef;
+    --detail-ink: #222222;
+    --detail-ink-soft: #555555;
+    --detail-muted: #888888;
+    --detail-orange: #f5931d;
+    --detail-orange-dark: #dc7c08;
+    --detail-orange-soft: #fff5e8;
+    --detail-line: #ebebeb;
+    --detail-line-strong: #dcdcdc;
+}
+
+.book-detail-page,
+.book-detail-page *,
+.book-detail-page *::before,
+.book-detail-page *::after {
+    box-sizing: border-box;
+}
 
 .book-detail-page {
+    width: 100%;
     min-height: 80vh;
-    padding: 45px 0 90px;
-    background: var(--cream, #f8f5ef);
+    padding: 36px 0 72px;
+    overflow-x: clip;
+    background: var(--detail-bg);
+    color: var(--detail-ink);
 }
 
 .detail-container {
-    width: min(1250px, calc(100% - 60px));
+    width: min(1280px, calc(100% - 64px));
+    max-width: 1280px;
     margin: 0 auto;
 }
 
+/* Breadcrumb */
 .breadcrumb {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 35px;
-    color: #9a8876;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--detail-line);
+    color: var(--detail-muted);
     font-size: 12px;
 }
 
+.breadcrumb a {
+    transition: color 0.2s ease;
+}
+
 .breadcrumb a:hover {
-    color: #a9783e;
+    color: var(--detail-orange-dark);
 }
 
 .breadcrumb span:last-child {
-    color: #4d3928;
+    color: var(--detail-ink);
+    font-weight: 600;
 }
 
+/* Thông báo trạng thái (thêm giỏ hàng / lỗi) */
 .detail-alert {
     margin-bottom: 22px;
-    padding: 14px 18px;
-    border-radius: 9px;
+    padding: 13px 18px;
+    border-radius: 3px;
+    border: 1px solid transparent;
     font-size: 13px;
+    font-weight: 500;
 }
 
 .detail-alert.success {
-    color: #416b42;
-    background: #eaf3e7;
+    color: #1f6f43;
+    background: #eef9f2;
+    border-color: #bfe7ce;
 }
 
 .detail-alert.error {
-    color: #a4483c;
-    background: #f9e9e5;
+    color: #b42318;
+    background: #fef3f2;
+    border-color: #fecdca;
 }
 
 .detail-alert a {
     margin-left: 10px;
+    color: inherit;
+    text-decoration: underline;
     font-weight: 700;
 }
 
+/* Bố cục 2 cột ảnh & thông tin */
 .product-detail {
+    width: 100%;
+    min-width: 0;
     display: grid;
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-    align-items: center;
-    gap: 75px;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: 48px;
 }
 
-.product-image-area {
-    text-align: center;
+.product-image-area,
+.product-information {
+    width: 100%;
+    min-width: 0;
 }
 
 .product-image {
-    min-height: 510px;
+    width: 100%;
+    min-width: 0;
+    min-height: 440px;
+    padding: 28px;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 35px;
     overflow: hidden;
-    border: 1px solid #e9dfd1;
-    border-radius: 18px;
-    background: linear-gradient(145deg, #f1e8dc, #e8dac7);
-    box-shadow: 0 18px 45px rgba(57, 39, 22, .08);
+    border: 1px solid var(--detail-line);
+    border-radius: 4px;
+    background: var(--detail-media);
 }
 
 .product-image img {
-    width: 100%;
-    max-height: 440px;
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 400px;
     object-fit: contain;
-    filter: drop-shadow(12px 15px 15px rgba(44, 31, 20, .18));
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease;
+}
+
+.product-image:hover img {
+    transform: scale(1.025);
 }
 
 .detail-placeholder {
-    width: 75%;
+    width: 72%;
+    max-width: 280px;
     aspect-ratio: 3 / 4;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 18px;
-    color: #fff7eb;
-    background: linear-gradient(145deg, #9b774d, #493321);
-    box-shadow: 12px 16px 28px rgba(55, 35, 19, .2);
+    gap: 14px;
+    padding: 20px;
+    border-radius: 4px;
+    color: #ffffff;
+    text-align: center;
+    background: linear-gradient(155deg, #3b3b3b, #1d1d1d);
+}
+
+.detail-placeholder[hidden] {
+    display: none !important;
 }
 
 .detail-placeholder span {
-    color: #e9c991;
-    font-size: 48px;
+    color: var(--detail-orange);
+    font-size: 40px;
 }
 
 .detail-placeholder strong {
-    font-family: var(--serif);
-    font-size: 27px;
+    font-family: var(--serif, Georgia, serif);
+    font-size: 22px;
 }
 
 .detail-placeholder small {
-    color: #e8c995;
+    color: rgba(255, 255, 255, 0.75);
     font-size: 9px;
-    letter-spacing: 2px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
 }
 
 .image-note {
-    margin-top: 18px;
-    color: #a18a70;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 2px;
+    margin-top: 12px;
+    color: var(--detail-muted);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
 }
 
+/* Thông tin sách bên phải */
 .detail-kicker {
     display: block;
-    margin-bottom: 16px;
-    color: #a9783e;
-    font-size: 10px;
+    margin-bottom: 10px;
+    color: var(--detail-orange-dark);
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 2.5px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
 }
 
 .product-category {
     display: inline-block;
-    padding: 7px 13px;
-    border-radius: 20px;
-    color: #94652f;
-    background: #f0e5d5;
+    padding: 5px 12px;
+    border-radius: 3px;
+    color: var(--detail-orange-dark);
+    background: var(--detail-orange-soft);
+    border: 1px solid rgba(245, 147, 29, 0.28);
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
 }
 
 .product-information h1 {
-    margin: 18px 0 12px;
-    color: #38281c;
-    font-family: var(--serif);
-    font-size: clamp(34px, 4vw, 52px);
+    margin: 14px 0 8px;
+    color: var(--detail-ink);
+    font-family: var(--serif, Georgia, serif);
+    font-size: clamp(28px, 3.2vw, 42px);
+    font-weight: 700;
     line-height: 1.2;
+    overflow-wrap: break-word;
 }
 
 .product-author {
-    color: #88745f;
-    font-size: 14px;
+    color: var(--detail-ink-soft);
+    font-size: 13.5px;
 }
 
 .product-author strong {
-    color: #59432e;
+    color: var(--detail-ink);
+    font-weight: 600;
 }
 
 .product-price {
-    margin-top: 25px;
-    color: #a36d32;
-    font-size: 30px;
+    margin-top: 20px;
+    color: var(--detail-orange-dark);
+    font-size: 28px;
     font-weight: 700;
 }
 
 .product-divider {
     height: 1px;
-    margin: 25px 0;
-    background: #e5d9c9;
+    margin: 22px 0;
+    background: var(--detail-line);
 }
 
+/* Bảng thông tin chi tiết (NXB, tình trạng, mã sách...) */
 .product-meta {
     display: grid;
-    gap: 17px;
+    gap: 12px;
 }
 
 .product-meta div {
     display: flex;
     justify-content: space-between;
-    gap: 15px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid #eee5da;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--detail-line);
 }
 
 .product-meta span {
-    color: #96816b;
-    font-size: 12px;
+    color: var(--detail-muted);
+    font-size: 12.5px;
 }
 
 .product-meta strong {
-    color: #4d3928;
-    font-size: 12px;
+    color: var(--detail-ink);
+    font-size: 12.5px;
+    font-weight: 600;
     text-align: right;
 }
 
 .product-meta .in-stock {
-    color: #66805c;
+    color: #2d7a46;
 }
 
 .product-meta .out-stock {
-    color: #b45f50;
+    color: #c0392b;
 }
 
+/* Form chọn số lượng & Thêm vào giỏ hàng */
 .add-cart-form {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
-    margin-top: 28px;
+    margin-top: 24px;
 }
 
 .add-cart-form label {
     width: 100%;
-    color: #604b39;
+    color: var(--detail-ink);
     font-size: 12px;
     font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
 }
 
 .add-cart-form input {
-    width: 85px;
-    height: 49px;
+    width: 84px;
+    height: 44px;
     padding: 0 12px;
-    border: 1px solid #e3d3bd;
-    border-radius: 9px;
-    color: #493524;
-    background: white;
+    border: 1px solid var(--detail-line-strong);
+    border-radius: 3px;
+    color: var(--detail-ink);
+    background: #ffffff;
+    font-weight: 600;
+    text-align: center;
+}
+
+.add-cart-form input:focus {
+    outline: none;
+    border-color: var(--detail-orange);
 }
 
 .add-cart-button {
-    min-height: 49px;
+    min-height: 44px;
     padding: 0 24px;
-    border: 0;
-    border-radius: 9px;
-    color: white;
-    background: linear-gradient(135deg, #c99b5e, #9d6b34);
-    font-size: 13px;
+    border: 1px solid var(--detail-orange);
+    border-radius: 3px;
+    color: #ffffff;
+    background: var(--detail-orange);
+    font-size: 12px;
     font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    white-space: nowrap;
     cursor: pointer;
-    transition: .25s ease;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .add-cart-button:hover:not(:disabled) {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 22px rgba(151, 102, 47, .2);
+    background: var(--detail-orange-dark);
+    border-color: var(--detail-orange-dark);
+    transform: translateY(-1px);
 }
 
 .add-cart-button:disabled,
 .add-cart-button.disabled {
-    opacity: .55;
+    opacity: 0.55;
     cursor: not-allowed;
 }
 
+/* Ghi chú hỗ trợ bên dưới nút mua */
 .product-note {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    margin-top: 30px;
-    padding: 17px;
-    border: 1px solid #eadbc5;
-    border-radius: 10px;
-    background: #fffaf1;
+    margin-top: 24px;
+    padding: 14px 16px;
+    border: 1px solid var(--detail-line);
+    border-left: 3px solid var(--detail-orange);
+    border-radius: 3px;
+    background: var(--detail-soft);
 }
 
 .product-note span {
-    color: #b78345;
-    font-size: 20px;
+    color: var(--detail-orange-dark);
+    font-size: 18px;
+    line-height: 1.4;
 }
 
 .product-note p {
-    color: #88745f;
+    color: var(--detail-ink-soft);
     font-size: 12px;
+    line-height: 1.6;
 }
 
-.book-description {
-    margin-top: 75px;
-    padding: 35px;
-    border: 1px solid #e9dfd1;
-    border-radius: 15px;
-    background: #fffefa;
+/* Khối giới thiệu / mô tả sách */
+.book-description,
+.book-detail-page .book-description {
+    margin: 52px 0 0;
+    padding: 32px 36px;
+    border: 1px solid var(--detail-line);
+    border-radius: 4px;
+    background: var(--detail-soft);
+    box-shadow: none;
+}
+
+.book-description .detail-kicker {
+    margin-bottom: 8px;
 }
 
 .book-description h2 {
-    margin-bottom: 18px;
-    color: #38281c;
-    font-family: var(--serif);
-    font-size: 32px;
+    margin-bottom: 16px;
+    color: var(--detail-ink);
+    font-family: var(--serif, Georgia, serif);
+    font-size: 26px;
+    font-weight: 700;
 }
 
-.book-description p {
-    color: #75624f;
+.book-description p,
+.book-description-content {
+    max-width: 100%;
+    color: var(--detail-ink-soft);
     font-size: 14px;
-    line-height: 2;
+    line-height: 1.85;
+    text-align: left;
     white-space: normal;
+    overflow-wrap: anywhere;
 }
 
-@media (max-width: 800px) {
+/* Responsive */
+@media (max-width: 1000px) {
+    .product-detail {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+
+    .product-image {
+        min-height: 360px;
+    }
+
+    .product-image img {
+        max-height: 320px;
+    }
+}
+
+@media (max-width: 760px) {
+    .book-detail-page {
+        padding: 24px 0 48px;
+    }
+
     .detail-container {
         width: calc(100% - 32px);
     }
 
-    .product-detail {
-        grid-template-columns: 1fr;
-        gap: 38px;
-    }
-
     .product-image {
-        min-height: 380px;
+        min-height: 290px;
+        padding: 20px;
     }
 
     .product-image img {
-        max-height: 330px;
+        max-height: 250px;
     }
 
-    .detail-placeholder {
-        max-width: 260px;
+    .book-description,
+    .book-detail-page .book-description {
+        margin-top: 36px;
+        padding: 22px 18px;
     }
 
-    .book-description {
-        margin-top: 45px;
-        padding: 24px;
+    .book-description h2 {
+        font-size: 22px;
     }
 }
 
 @media (max-width: 480px) {
-    .product-image {
-        min-height: 300px;
-        padding: 22px;
-    }
-
     .product-information h1 {
-        font-size: 35px;
+        font-size: 26px;
     }
 
     .product-price {
-        font-size: 26px;
+        font-size: 24px;
     }
 
     .add-cart-form {
@@ -337,66 +457,11 @@
     }
 
     .add-cart-form input {
-        width: 75px;
+        width: 74px;
     }
 
     .add-cart-button {
         flex: 1;
-        padding: 0 12px;
-    }
-}
-/* =================================
-   GIỚI THIỆU SÁCH
-================================= */
-
-.book-description {
-    margin: 75px 0 90px;
-    padding: 48px 55px;
-    border: 1px solid #eadfce;
-    border-radius: 18px;
-    background: #fffefa;
-    box-shadow: 0 15px 40px rgba(57, 39, 22, 0.05);
-}
-
-.book-description .detail-kicker {
-    display: block;
-    margin-bottom: 13px;
-    color: #a9783e;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-}
-
-.book-description h2 {
-    margin-bottom: 25px;
-    color: #38281c;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 34px;
-    font-weight: 600;
-}
-
-.book-description p {
-    max-width: 1000px;
-    color: #705d4a;
-    font-size: 15px;
-    line-height: 2.1;
-    text-align: justify;
-    white-space: normal;
-}
-
-@media (max-width: 760px) {
-    .book-description {
-        margin: 45px 0 60px;
-        padding: 28px 22px;
-    }
-
-    .book-description h2 {
-        font-size: 27px;
-    }
-
-    .book-description p {
-        font-size: 13px;
-        line-height: 1.9;
-        text-align: left;
+        padding: 0 14px;
     }
 }
